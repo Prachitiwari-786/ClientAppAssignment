@@ -1,0 +1,41 @@
+<h1>Log In</h1>
+<form (ngSubmit)="login()" #loginForm="ngForm">
+  <table align="center">
+    <tr>
+      <td><label for="username">Username:</label></td>
+      <td>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          ngModel
+          required
+          placeholder="Enter username"
+        />
+      </td>
+    </tr>
+    <tr>
+      <td><label for="password">Password:</label></td>
+      <td>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          ngModel
+          required
+          placeholder="Enter password"
+        />
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" style="text-align: center;">
+        <button type="submit"><b>Submit</b></button>
+        <br/>
+        <a routerLink="/forgotpassword"><h2>Forgot Password</h2></a>
+        <p>New Client? Register here</p>
+        <a routerLink="/register"><h2>Register Here</h2></a>
+      </td>
+    </tr>
+  </table>
+</form>
+
