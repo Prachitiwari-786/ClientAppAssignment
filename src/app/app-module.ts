@@ -10,16 +10,19 @@ import { Home } from './home/home';
 import { RouterModule, Routes } from '@angular/router';
 import { Clientservice } from './clientservice';
 import { HttpClientModule } from '@angular/common/http';
-import { FormsModule } from '@angular/forms'
+import { FormsModule } from '@angular/forms';
+import { ViewMeet } from './view-meet/view-meet'
+import { Router } from '@angular/router';
 
 
 const routes: Routes = [
   // Define your routes here, for example:
- // { path: '', component:Home },
-  {path:'',redirectTo:'clientregistration',pathMatch:'full'},
+  { path: '', component:Home },
+ // {path:'',redirectTo:'clientregistration',pathMatch:'full'},
   { path: 'clientregistration', component:Clientregistration },
   { path: 'clientlogin', component:Clientlogin },
-  { path: 'mschedule', component:Mschedule }
+  { path: 'mschedule', component:Mschedule },
+  { path: 'view-meet', component:ViewMeet }
 ];
 
 @NgModule({
@@ -28,7 +31,8 @@ const routes: Routes = [
     Clientregistration,
     Clientlogin,
     Mschedule,
-    Home
+    Home,
+    ViewMeet
   ],
   imports: [
     BrowserModule,

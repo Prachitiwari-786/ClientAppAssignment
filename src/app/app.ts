@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -8,4 +9,14 @@ import { Component, signal } from '@angular/core';
 })
 export class App {
   protected readonly title = signal('FinalProjectToSubmit1');
+      currentUrl: string = '';
+
+  constructor(private router: Router) {
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        this.currentUrl = event.urlAfterRedirects;
+      }
+    });
+  }
+
 }

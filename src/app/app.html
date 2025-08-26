@@ -1,5 +1,29 @@
-<ul>
-  <li><a routerLink="/clientregistration"><h2>Registration</h2></a></li>
-  <li><a routerLink="/clientlogin"><h2>Login</h2></a></li>
-</ul>
-        <router-outlet></router-outlet>
+<!--<header>
+    <img src="https://d3vsguwj4bxh9r.cloudfront.net/uploads/auction/item/image/205344/big_image_kidmania.png"
+      alt="Kidmania Logo" class="logo">
+  <nav>
+    <ul class="menu">
+      <li>
+        <a routerLink="/clientregistration">
+          <h2>Registration</h2>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/clientlogin">
+          <h2>Login</h2>
+          
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>-->
+<router-outlet></router-outlet>
+<header *ngIf="currentUrl === '/'">
+  <p>Welcome to Henna Solutions</p>
+  <div class="image-wrapper">
+    <img src="Client-Management-Software.png" alt="Centered Image" class="centered-image" />
+  </div>
+</header>
+<footer>
+  <p>&copy; 2023 Henna Solutions. All rights reserved.</p>
+</footer>

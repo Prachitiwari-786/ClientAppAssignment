@@ -1,0 +1,24 @@
+<h1>View Scheduled Meeting</h1>
+
+{{message}}
+<form>
+  <!--app-view-meet style="width: 30%; height: 30%;">-->
+  <table border="1">
+    <thead>
+      <tr>
+        <th>meetingTopic</th>
+        <th>numberOfPeople</th>
+        <th>startDateTime</th>
+        <th>endDateTime</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let meeting of meeting">
+        <td>{{meeting.meetingTopic}}</td>
+        <td>{{meeting.numberOfPeople}}</td>
+        <td>{{meeting.startDateTime | date:'dd/MM/yy HH:mm:ss'}}</td>
+        <td>{{meeting.endDateTime | date:'dd/MM/yy HH:mm:ss'}}</td>
+    </tr>
+     </tbody>
+  </table>
+</form>

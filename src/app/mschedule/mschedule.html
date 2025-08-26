@@ -1,66 +1,62 @@
 <!-- meeting-schedule.component.html -->
+<div *ngIf="message" class="success-message">
+  {{ message }}
+</div>
+<div *ngIf="failedmessage" class="success-failure">
+  {{ failedmessage }}
+</div>
 <h1>Create a Meeting Schedule</h1>
 
-<form (ngSubmit)="onSubmit()" #meetingForm="ngForm">
-  <table style="width: 50%; height: 50%;">
-    <tr>
-      <td><label for="meetingTopic">Meeting Topic</label></td>
-      <td>
-        <input
-          type="text"
-          id="meetingTopic"
-          name="meetingTopic"
-          [(ngModel)]="meeting.topic"
-          placeholder="Enter Meeting Topic"
-          required
-        />
-      </td>
-    </tr>
+<form (ngSubmit)="onSubmit(meetingForm)" #meetingForm="ngForm">
+  <table style="width: 30%; height: 30%;">
+    <tbody>
+      <tr>
+        <td><label for="meetingTopic">Meeting Topic</label></td>
+        <td>
+          <input type="text" id="meetingTopic" name="meetingTopic" [(ngModel)]="meeting.topic"
+            placeholder="Enter Meeting Topic" required />
+        </td>
+      </tr>
 
-    <tr>
-      <td><label for="numberOfPeople">Number of People</label></td>
-      <td>
-        <input
-          type="number"
-          id="numberOfPeople"
-          name="numberOfPeople"
-          [(ngModel)]="meeting.attendees"
-          placeholder="Enter number of people"
-          required
-        />
-      </td>
-    </tr>
+      <tr>
+        <td><label for="numberOfPeople">Number of People</label></td>
+        <td>
+          <input type="number" id="numberOfPeople" name="numberOfPeople" [(ngModel)]="meeting.attendees"
+            placeholder="Enter number of people" required />
+        </td>
+      </tr>
 
-    <tr>
-      <td><label for="startDateTime">Start Date and Time</label></td>
-      <td>
-        <input
-          type="datetime-local"
-          id="startDateTime"
-          name="startDateTime"
-          [(ngModel)]="meeting.startDateTime"
-          required
-        />
-      </td>
-    </tr>
+      <tr>
+        <td><label for="startDateTime">Start Date and Time</label></td>
+        <td>
+          <input type="datetime-local" id="startDateTime" name="startDateTime" [(ngModel)]="meeting.startDateTime"
+            required futureDateValidator #meetingDateRef="ngModel" />
+        </td>
+              <div *ngIf="meetingDateRef.errors?.['futureDate']">
+        Meeting must be scheduled for a future date and time.
+      </div>
+      </tr>
 
-    <tr>
-      <td><label for="endTime">Select End Time</label></td>
-      <td>
-        <input
-          type="time"
-          id="endTime"
-          name="endTime"
-          [(ngModel)]="meeting.endTime"
-          required
-        />
-      </td>
-    </tr>
+      <tr>
+        <td><label for="endTime">Select End Time</label></td>
+        <td>
+          <input type="datetime-local" id="endTime" name="endTime" [(ngModel)]="meeting.endTime" required
+            futureDateValidator #meetingDateRef="ngModel" />
+        </td>
+              <div *ngIf="meetingDateRef.errors?.['futureDate']">
+        Meeting must be scheduled for a future date and time.
+      </div>
+      </tr>
 
-    <tr>
-      <td colspan="2" style="text-align: center;">
-        <button type="submit">Schedule</button>
-      </td>
-    </tr>
+
+      <tr>
+        <td colspan="2" style="text-align: center;">
+          <button type="submit">Schedule</button>
+        </td>
+        <td>
+          <a routerLink="/view-meet">View Meeting</a>
+        </td>
+      </tr>
+    </tbody>
   </table>
 </form>
